@@ -9,8 +9,15 @@ services:
       - proxy
     environment:
       - NODE_ENV=production
+      - DATABASE_PATH=/app/data/portfolio.db
+      - SESSION_SECRET=${SESSION_SECRET:-change-this-secret-in-production}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD_HASH=${ADMIN_PASSWORD_HASH}
+    volumes:
+      - ./data:/app/data
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
       - "traefik.http.routers.portfolio.rule=Host(`readj.dev`)"
       - "traefik.http.routers.portfolio.entrypoints=web"
       - "traefik.http.routers.portfolio.service=portfolio"

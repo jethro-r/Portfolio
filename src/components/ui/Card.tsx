@@ -1,9 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, HTMLMotionProps } from "framer-motion";
 
-interface CardProps extends HTMLMotionProps<"div"> {
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   hover?: boolean;
 }
 
@@ -14,16 +13,15 @@ export default function Card({
   ...props
 }: CardProps) {
   return (
-    <motion.div
+    <div
       className={cn(
-        "glass rounded-xl p-6 transition-all duration-300",
+        "card-solid rounded-xl p-6 transition-colors",
         hover && "hover:border-slate-600",
         className
       )}
-      whileHover={hover ? { y: -4 } : undefined}
       {...props}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -1,10 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { SectionHeading, Button } from "@/components/ui";
-import { personalInfo } from "@/lib/data";
+import type { PersonalInfo } from "@/types";
 
-export default function Contact() {
+interface ContactProps {
+  personal: PersonalInfo;
+}
+
+export default function Contact({ personal }: ContactProps) {
   return (
     <section id="contact" className="bg-slate-900/50 py-20 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -13,14 +16,8 @@ export default function Contact() {
           subtitle="Let's connect and discuss opportunities"
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-2xl"
-        >
-          <div className="glass rounded-xl p-8 text-center">
+        <div className="mx-auto max-w-2xl">
+          <div className="card-solid rounded-xl p-8 text-center">
             <p className="mb-8 text-lg text-slate-300">
               I&apos;m currently open to new opportunities and would love to hear
               from you. Whether you have a question, a project idea, or just want
@@ -29,10 +26,9 @@ export default function Contact() {
 
             <div className="mb-8 space-y-4">
               {/* Email */}
-              <motion.a
-                href={`mailto:${personalInfo.email}`}
-                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-cyan-400"
-                whileHover={{ x: 5 }}
+              <a
+                href={`mailto:${personal.email}`}
+                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-blue-400"
               >
                 <svg
                   className="h-6 w-6"
@@ -47,14 +43,13 @@ export default function Contact() {
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                   />
                 </svg>
-                <span className="text-lg">{personalInfo.email}</span>
-              </motion.a>
+                <span className="text-lg">{personal.email}</span>
+              </a>
 
               {/* Phone */}
-              <motion.a
-                href={`tel:${personalInfo.phone.replace(/\s/g, "")}`}
-                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-cyan-400"
-                whileHover={{ x: 5 }}
+              <a
+                href={`tel:${personal.phone.replace(/\s/g, "")}`}
+                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-blue-400"
               >
                 <svg
                   className="h-6 w-6"
@@ -69,16 +64,15 @@ export default function Contact() {
                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                   />
                 </svg>
-                <span className="text-lg">{personalInfo.phone}</span>
-              </motion.a>
+                <span className="text-lg">{personal.phone}</span>
+              </a>
 
               {/* GitHub */}
-              <motion.a
-                href={personalInfo.github}
+              <a
+                href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-cyan-400"
-                whileHover={{ x: 5 }}
+                className="flex items-center justify-center gap-3 text-slate-300 transition-colors hover:text-blue-400"
               >
                 <svg
                   className="h-6 w-6"
@@ -92,18 +86,18 @@ export default function Contact() {
                   />
                 </svg>
                 <span className="text-lg">github.com/jethro-r</span>
-              </motion.a>
+              </a>
             </div>
 
             <Button
-              href={`mailto:${personalInfo.email}`}
+              href={`mailto:${personal.email}`}
               variant="primary"
               size="lg"
             >
               Send Email
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
